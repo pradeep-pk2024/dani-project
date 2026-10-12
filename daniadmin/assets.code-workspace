@@ -1,0 +1,37 @@
+{
+	"folders": [
+		{
+			"path": "src/assets"
+		},
+		{
+			"path": "src/billing"
+		},
+		{
+			"path": "src/categorys"
+		},
+		{
+			"path": "src/colors"
+		},
+		{
+			"path": "src/companies"
+		},
+		{
+			"path": "src/components"
+		},
+		{
+			"path": "src/productpicture"
+		},
+		{
+			"path": "src/products"
+		},
+		{
+			"path": "src/services"
+		},
+		{
+			"path": "src/sizes"
+		},
+		{
+			"path": "src/subcategory"
+		}
+	]
+}
