@@ -3,14 +3,16 @@ import { makeStyles } from '@mui/styles';
 const useStyles = makeStyles({
   root: {
     display: 'flex',
-    margin: 20,
+    margin: 10,
     width: 'auto',
+    
+  
   },
-  aroot:{
-    display: 'flex', 
-    width:'75%', 
-    height:'auto', 
-    alignSelf:'center',
+  aroot: {
+    display: 'flex',
+    width: 'auto',
+    height: 'auto',
+    alignSelf: 'center',
   },
   box: {
     display: 'flex',
@@ -19,7 +21,7 @@ const useStyles = makeStyles({
     height: 'auto',
     margin: 10,
     justifyContent: 'center',
-    flexDirection:'column',
+    flexDirection: 'column',
   },
   companyInterfaceGrid: {
     width: '98%',
@@ -27,7 +29,7 @@ const useStyles = makeStyles({
   companyFormPaper: {
     width: '98.3%',
     padding: '10px',
-    
+
   },
 
   flexDisplayCenter: {
@@ -41,7 +43,7 @@ const useStyles = makeStyles({
   buttonWidth: {
     width: '60%',
   },
-  
+
   flexDisplay: {
     display: 'flex',
     flexDirection: 'column',
@@ -62,26 +64,26 @@ const useStyles = makeStyles({
   fullWidth: {
     width: '100%',
   },
-  details:{
-     marginTop: 3, 
-     width: '26%', 
-     height: 3, 
-     background: '#FFC312' ,
+  details: {
+    marginTop: 3,
+    width: '26%',
+    height: 3,
+    background: '#FFC312',
   },
-  list:{
-     display: 'flex', 
-     flexDirection: 'column', 
-     fontFamily: 'Archivo', 
-     fontSize: 20, 
-     fontWeight: 500, 
-     margin: 5, 
-     color: '#303952'
+  list: {
+    display: 'flex',
+    flexDirection: 'column',
+    fontFamily: 'Archivo',
+    fontSize: 20,
+    fontWeight: 500,
+    margin: 5,
+    color: '#303952'
   },
-  color:{
-     marginTop: 5, 
-     width: '100%', 
-     height: 2, 
-     background: '#FFC312'
+  color: {
+    marginTop: 5,
+    width: '100%',
+    height: 2,
+    background: '#FFC312'
   },
 });
 

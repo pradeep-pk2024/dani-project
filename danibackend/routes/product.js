@@ -6,8 +6,8 @@ var upload = require("./multer");
 
 router.post('/submit_new_product', upload.single("picture"), function (req, res) {
     try {
-        pool.query(" insert into products (companyid, categoryid, subcategoryid, colorid, size, dimension, title, gender, price, offerprice, description, rating, picture) values (?,?,?,?,?,?,?,?,?,?,?,?,?)",
-            [req.body.companyid, req.body.categoryid, req.body.subcategoryid, req.body.colorid, req.body.size, req.body.dimension, req.body.title, req.body.gender, req.body.price, req.body.offerprice, req.body.description, req.body.rating, req.file.filename],
+        pool.query(" insert into products (companyid, categoryid, subcategoryid, colorid, size, dimension, title, gender, price, offerprice, description, rating, picture, gst) values (?,?,?,?,?,?,?,?,?,?,?,?,?,?)",
+            [req.body.companyid, req.body.categoryid, req.body.subcategoryid, req.body.colorid, req.body.size, req.body.dimension, req.body.title, req.body.gender, req.body.price, req.body.offerprice, req.body.description, req.body.rating,req.file ? req.file.filename:'',Number(req.body.gst) || 0],
             function (error, result) {
                 if (error) {
                     res.status(500).json({ status: false, message: "Please contact database administrator" })

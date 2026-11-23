@@ -115,7 +115,7 @@ export default function DisplayAllCompany({ refresh, setRefresh }) {
         setMobileNumber("")
         setGst("")
         setGstType("")
-        setIcon({ filename: '/logo.PNG', bytes: '' })
+        setIcon({ filename: '/dani-logo.png', bytes: '' })
         setErrorMessages({})
 
     }
@@ -348,7 +348,7 @@ const showCompany = () => {
 
         initialState={{
             pagination: {
-                pageSize: 2, pageIndex: 0
+                pageSize: 3, pageIndex: 0
             }
         }}
 

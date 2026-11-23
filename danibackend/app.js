@@ -13,9 +13,8 @@ var subcategoryRouter = require('./routes/subcategory');
 var colorRouter = require('./routes/color');
 var productRouter = require('./routes/product');
 var productSearchRouter = require('./routes/searchproduct');
-
-
-
+var loginRouter = require('./routes/login');
+var dashboardRouter = require("./routes/dashboardRouter");
 
 
 
@@ -41,8 +40,8 @@ app.use('/subcategory', subcategoryRouter);
 app.use('/color', colorRouter);
 app.use('/product', productRouter);
 app.use('/searchproduct', productSearchRouter);
-
-
+app.use('/login', loginRouter);
+app.use("/dashboard", dashboardRouter);
 
 
 // catch 404 and forward to error handler

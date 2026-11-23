@@ -4,7 +4,8 @@ import Header from "../components/Header";
 import FileUpload from "../components/FileUpload";
 import { getData, postData } from "../services/FetchNodeServices";
 import Swal from "sweetalert2";
-import DisplayAllProduct from "./DisplayAllProduct";  
+import DisplayAllProduct from "./DisplayAllProduct";
+import { Menu } from "@mui/icons-material";
 
 export default function ProductInterface() {
     const [companyId, setCompanyId] = useState('')
@@ -16,14 +17,15 @@ export default function ProductInterface() {
     const [title, setTitle] = useState('')
     const [gender, setGender] = useState('')
     const [price, setPrice] = useState('')
+    const [gst, setGst] = useState('')
     const [offerPrice, setOfferPrice] = useState('')
     const [description, setDescription] = useState('')
-    const [rating, setRating] = useState('')
+    const [rating, setRating] = useState('0')
     const [picture, setPicture] = useState({ filename: '/logo.PNG', bytes: '' })
     const [errorMessages, setErrorMessages] = useState({})
     const [refresh, setRefresh] = useState(false)
 
-    
+
     const [companyList, setCompanyList] = useState([])
     const [categoryList, setCategoryList] = useState([])
     const [subcategoryList, setSubcategoryList] = useState([])
@@ -124,7 +126,7 @@ export default function ProductInterface() {
         setPrice('')
         setOfferPrice('')
         setDescription('')
-        setRating('')
+        setGst('')
         setPicture({ filename: '/logo.PNG', bytes: '' })
         setErrorMessages({})
     }
@@ -171,7 +173,8 @@ export default function ProductInterface() {
         body.append('offerprice', offerPrice)
         body.append('description', description)
         body.append('rating', rating)
-        body.append('picture',picture.bytes)
+        body.append('gst', Number(gst) || 0)
+        body.append('picture', picture.bytes)
 
         var response = await postData('product/submit_new_product', body)
 
@@ -195,133 +198,149 @@ export default function ProductInterface() {
             })
         }
     }
-//********productForm*********//
+    //********productForm*********//
 
     const productForm = () => {
         return (<Paper elevation={3} style={{ width: '100%', height: 'auto', padding: 5 }}>
-                <Grid container spacing={2}>
-                    <Grid size={4}>
-                        <FormControl fullWidth size="small" error={!!errorMessages.companyId}>
-                            <InputLabel>Company</InputLabel>
-                            <Select label="Company" value={companyId} onChange={(e) => handleCompanyChange(e.target.value)} onFocus={() => handleErrorMessage('companyId', '')}>
-                                <MenuItem value="">Select Company</MenuItem>
-                                {fillCompanyList()}
-                            </Select>
-                            {errorMessages.companyId && (
-                                <div style={{ color: '#d32f2f', fontSize: '0.75rem', marginTop: '3px' }}>
-                                    {errorMessages.companyId}
-                                </div>
-                            )}
-                        </FormControl>
-                    </Grid>
-
-                    
-                    <Grid size={4}>
-                        <FormControl fullWidth size="small" error={!!errorMessages.categoryId}>
-                            <InputLabel>Category</InputLabel>
-                            <Select label="Category" value={categoryId} onChange={(e) => handleCategoryChange(e.target.value)} onFocus={() => handleErrorMessage('categoryId', '')} >
-                                <MenuItem value="">Select Category</MenuItem>
-                                {fillCategoryList()}
-                            </Select>
-                            {errorMessages.categoryId && (
-                                <div style={{ color: '#d32f2f', fontSize: '0.75rem', marginTop: '3px' }}>
-                                    {errorMessages.categoryId}
-                                </div>
-                            )}
-                        </FormControl>
-                    </Grid>
-
-                    <Grid size={4}>
-                        <FormControl fullWidth size="small" error={!!errorMessages.subcategoryId}>
-                            <InputLabel>Subcategory</InputLabel>
-                            <Select label="Subcategory" value={subcategoryId} onChange={(e) => handleSubcategoryChange(e.target.value)} onFocus={() => handleErrorMessage('subcategoryId', '')} >
-                                <MenuItem value="">Select Subcategory</MenuItem>
-                                {fillSubcategoryList()}
-                            </Select>
-                            {errorMessages.subcategoryId && (
-                                <div style={{ color: '#d32f2f', fontSize: '0.75rem', marginTop: '3px' }}>
-                                    {errorMessages.subcategoryId}
-                                </div>
-                            )}
-                        </FormControl>
-                    </Grid>
-
-                    <Grid size={4}>
-                        <FormControl fullWidth size="small" error={!!errorMessages.colorId}>
-                            <InputLabel>Color</InputLabel>
-                            <Select label="Color" value={colorId} onChange={(e) => setColorId(e.target.value)} onFocus={() => handleErrorMessage('colorId', '')} >
-                                <MenuItem value="">Select Color</MenuItem>
-                                {fillColorList()}
-                            </Select>
-                            {errorMessages.colorId && (
-                                <div style={{ color: '#d32f2f', fontSize: '0.75rem', marginTop: '3px' }}>
-                                    {errorMessages.colorId}
-                                </div>
-                            )}
-                        </FormControl>
-                    </Grid>
-
-                    <Grid size={4}>
-                        <TextField fullWidth size="small" label="Size" value={size} onChange={(e) => setSize(e.target.value)} />
-                    </Grid>
-
-                    <Grid size={4}>
-                        <TextField fullWidth size="small" label="Dimension" value={dimension} onChange={(e) => setDimension(e.target.value)} />
-                    </Grid>
-
-                    <Grid size={6}>
-                        <TextField  fullWidth size="small" label="Title" value={title} onChange={(e) => setTitle(e.target.value)} error={!!errorMessages.title} helperText={errorMessages.title} onFocus={() => handleErrorMessage('title', '')} />
-                    </Grid>
-
-                    <Grid size={6}>
-                        <FormControl fullWidth size="small">
-                            <InputLabel>Gender</InputLabel>
-                            <Select label="Gender" value={gender} onChange={(e) => setGender(e.target.value)} >
-                                <MenuItem value="">Select Gender</MenuItem>
-                                <MenuItem value="Male">Male</MenuItem>
-                                <MenuItem value="Female">Female</MenuItem>
-                                <MenuItem value="Unisex">Unisex</MenuItem>
-                            </Select>
-                        </FormControl>
-                    </Grid>
-
-                    <Grid size={4}>
-                        <TextField fullWidth size="small" label="Price" type="number" value={price} onChange={(e) => setPrice(e.target.value)} error={!!errorMessages.price} helperText={errorMessages.price} onFocus={() => handleErrorMessage('price', '')} />
-                    </Grid>
-
-                    <Grid size={4}>
-                        <TextField fullWidth size="small" label="Offer Price" type="number" value={offerPrice} onChange={(e) => setOfferPrice(e.target.value)} />
-                    </Grid>
-
-                    <Grid size={4}>
-                        <TextField fullWidth size="small" label="Rating" type="number" value={rating} onChange={(e) => setRating(e.target.value)} />
-                    </Grid>
-
-                    <Grid size={12}>
-                        <TextField fullWidth size="small" label="Description" multiline rows={3} value={description} onChange={(e) => setDescription(e.target.value)} />
-                    </Grid>
-
-                    <Grid size={4}>
-                        <FileUpload title={"Upload Picture"} file={picture} setfile={setPicture} setErrorMessages={setErrorMessages}/>
-                        {errorMessages?.picture && (
+            <Grid container spacing={2}>
+                <Grid size={4}>
+                    <FormControl fullWidth size="small" error={!!errorMessages.companyId}>
+                        <InputLabel>Company</InputLabel>
+                        <Select label="Company" value={companyId} onChange={(e) => handleCompanyChange(e.target.value)} onFocus={() => handleErrorMessage('companyId', '')}>
+                            <MenuItem value="">Select Company</MenuItem>
+                            {fillCompanyList()}
+                        </Select>
+                        {errorMessages.companyId && (
                             <div style={{ color: '#d32f2f', fontSize: '0.75rem', marginTop: '3px' }}>
-                                {errorMessages.picture}
+                                {errorMessages.companyId}
                             </div>
                         )}
-                    </Grid>
-
-                    <Grid size={4} style={{ display: 'flex', justifyContent: 'center' }}>
-                        <Button style={{ width: '50%' }} variant="contained" onClick={handleSubmit}>Submit</Button>
-                    </Grid>
-                    <Grid size={4} style={{ display: 'flex', justifyContent: 'center' }}>
-                        <Button style={{ width: '50%' }} variant="contained" onClick={clearAll}>Reset</Button>
-                    </Grid>
+                    </FormControl>
                 </Grid>
-            </Paper>
+
+
+                <Grid size={4}>
+                    <FormControl fullWidth size="small" error={!!errorMessages.categoryId}>
+                        <InputLabel>Category</InputLabel>
+                        <Select label="Category" value={categoryId} onChange={(e) => handleCategoryChange(e.target.value)} onFocus={() => handleErrorMessage('categoryId', '')} >
+                            <MenuItem value="">Select Category</MenuItem>
+                            {fillCategoryList()}
+                        </Select>
+                        {errorMessages.categoryId && (
+                            <div style={{ color: '#d32f2f', fontSize: '0.75rem', marginTop: '3px' }}>
+                                {errorMessages.categoryId}
+                            </div>
+                        )}
+                    </FormControl>
+                </Grid>
+
+                <Grid size={4}>
+                    <FormControl fullWidth size="small" error={!!errorMessages.subcategoryId}>
+                        <InputLabel>Subcategory</InputLabel>
+                        <Select label="Subcategory" value={subcategoryId} onChange={(e) => handleSubcategoryChange(e.target.value)} onFocus={() => handleErrorMessage('subcategoryId', '')} >
+                            <MenuItem value="">Select Subcategory</MenuItem>
+                            {fillSubcategoryList()}
+                        </Select>
+                        {errorMessages.subcategoryId && (
+                            <div style={{ color: '#d32f2f', fontSize: '0.75rem', marginTop: '3px' }}>
+                                {errorMessages.subcategoryId}
+                            </div>
+                        )}
+                    </FormControl>
+                </Grid>
+
+                <Grid size={4}>
+                    <FormControl fullWidth size="small" error={!!errorMessages.colorId}>
+                        <InputLabel>Color</InputLabel>
+                        <Select label="Color" value={colorId} onChange={(e) => setColorId(e.target.value)} onFocus={() => handleErrorMessage('colorId', '')} >
+                            <MenuItem value="">Select Color</MenuItem>
+                            {fillColorList()}
+                        </Select>
+                        {errorMessages.colorId && (
+                            <div style={{ color: '#d32f2f', fontSize: '0.75rem', marginTop: '3px' }}>
+                                {errorMessages.colorId}
+                            </div>
+                        )}
+                    </FormControl>
+                </Grid>
+
+                <Grid size={4}>
+                    <TextField fullWidth size="small" label="Size" value={size} onChange={(e) => setSize(e.target.value)} />
+                </Grid>
+
+                <Grid size={4}>
+                    <TextField fullWidth size="small" label="Dimension" value={dimension} onChange={(e) => setDimension(e.target.value)} />
+                </Grid>
+
+                <Grid size={6}>
+                    <TextField fullWidth size="small" label="Title" value={title} onChange={(e) => setTitle(e.target.value)} error={!!errorMessages.title} helperText={errorMessages.title} onFocus={() => handleErrorMessage('title', '')} />
+                </Grid>
+
+                <Grid size={6}>
+                    <FormControl fullWidth size="small">
+                        <InputLabel>Gender</InputLabel>
+                        <Select label="Gender" value={gender} onChange={(e) => setGender(e.target.value)} >
+                            <MenuItem value="">Select Gender</MenuItem>
+                            <MenuItem value="Male">Male</MenuItem>
+                            <MenuItem value="Female">Female</MenuItem>
+                            <MenuItem value="Unisex">Unisex</MenuItem>
+                        </Select>
+                    </FormControl>
+                </Grid>
+
+                <Grid size={4}>
+                    <TextField fullWidth size="small" label="Price" type="number" value={price} onChange={(e) => setPrice(e.target.value)} error={!!errorMessages.price} helperText={errorMessages.price} onFocus={() => handleErrorMessage('price', '')} />
+                </Grid>
+
+                <Grid size={4}>
+                    <TextField fullWidth size="small" label="Offer Price" type="number" value={offerPrice} onChange={(e) => setOfferPrice(e.target.value)} />
+                </Grid>
+
+                <Grid size={4}>
+                    <FormControl fullWidth size="small" error={!!errorMessages.gst}>
+                        <InputLabel>GST</InputLabel>
+                        <Select label="GST" value={gst} onFocus={() => handleErrorMessage("gst", "")} onChange={(e) => setGst(e.target.value)} >
+                            <MenuItem value={0}>0%</MenuItem>
+                            <MenuItem value={0.25}>0.25%</MenuItem>
+                            <MenuItem value={3}>3%</MenuItem>
+                            <MenuItem value={5}>5%</MenuItem>
+                            <MenuItem value={18}>18%</MenuItem>
+                            <MenuItem value={40}>40%</MenuItem>
+                        </Select>
+                        {errorMessages.gst && (
+                            <div style={{ color: '#d32f2f', fontSize: '0.75rem', marginTop: '3px' }}>
+                                {errorMessages.gst}
+                            </div>
+                        )}
+                    </FormControl>
+
+                </Grid>
+
+                <Grid size={12}>
+                    <TextField fullWidth size="small" label="Description" multiline rows={3} value={description} onChange={(e) => setDescription(e.target.value)} />
+                </Grid>
+
+                <Grid size={4}>
+                    <FileUpload title={"Upload Picture"} file={picture} setfile={setPicture} setErrorMessages={setErrorMessages} />
+                    {errorMessages?.picture && (
+                        <div style={{ color: '#d32f2f', fontSize: '0.75rem', marginTop: '3px' }}>
+                            {errorMessages.picture}
+                        </div>
+                    )}
+                </Grid>
+
+                <Grid size={4} style={{ display: 'flex', justifyContent: 'center' }}>
+                    <Button style={{ width: '50%' }} variant="contained" onClick={handleSubmit}>Submit</Button>
+                </Grid>
+                <Grid size={4} style={{ display: 'flex', justifyContent: 'center' }}>
+                    <Button style={{ width: '50%' }} variant="contained" onClick={clearAll}>Reset</Button>
+                </Grid>
+            </Grid>
+        </Paper>
         );
     };
 
-    return (<div style={{display: 'flex', width:'75%', height:'auto', alignSelf:'center'}}>
+    return (<div style={{ display: 'flex', width: 'auto', height: 'auto', alignSelf: 'center' }}>
         <Paper style={{ display: 'flex', margin: 10, width: 'auto' }}>
             <div style={{ display: 'flex', borderRadius: 10, width: '100%', height: 'auto', margin: 10, justifyContent: 'center', flexDirection: 'column' }}>
                 <Grid container spacing={2} style={{ width: '99.8%' }}>
@@ -332,13 +351,13 @@ export default function ProductInterface() {
                         {productForm()}
                     </Grid>
 
-                    
+
                     <Grid size={12} style={{ width: '100%' }}>
                         <DisplayAllProduct setRefresh={setRefresh} refresh={refresh} />
                     </Grid>
                 </Grid>
             </div>
         </Paper>
-        </div>
+    </div>
     );
 }

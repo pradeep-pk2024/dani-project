@@ -3,7 +3,7 @@ import { makeStyles } from '@mui/styles';
 const useStyles = makeStyles({
     root: {
         display: 'flex',
-        width: '75%',
+        width: 'auto',
         height: 'auto',
         alignSelf: 'center',
     },

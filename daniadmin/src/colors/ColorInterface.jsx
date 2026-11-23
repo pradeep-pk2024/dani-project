@@ -223,7 +223,7 @@ export default function ColorInterface() {
         )
     }
 
-    return (<div style={{display: 'flex', width:'75%', height:'auto', alignSelf:'center'}}>
+    return (<div style={{display: 'flex', width:'auto', height:'auto', alignSelf:'center'}}>
         <Paper style={{ display: 'flex', margin: 20, width: 'auto' }}>
             <div style={{ display: 'flex', borderRadius: 10, width: '100%', height: 'auto', margin: 10, justifyContent: 'center', flexDirection: 'column' }}>
                 <Grid container spacing={2} style={{ width: '99.8%' }}>

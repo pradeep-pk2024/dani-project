@@ -1,0 +1,1308 @@
+@import url("https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap");
+
+/* =========================================================
+   1. GLOBAL STYLES
+========================================================= */
+
+* {
+    box-sizing: border-box;
+}
+
+body {
+    margin: 0;
+    font-family: "Inter", Arial, sans-serif;
+    background: #f5f8ff;
+    color: #14264d;
+}
+
+/* =========================================================
+   2. MAIN LAYOUT
+========================================================= */
+
+.dd-layout {
+    display: flex;
+    width: 100%;
+    min-height: 100vh;
+    background: #f5f8ff;
+}
+
+.dd-main {
+    flex: 1 1 0;
+    width: 0;
+    min-width: 0;
+    box-sizing: border-box;
+    transition: width 0.3s ease, flex-basis 0.3s ease;
+}
+
+.dd-menu-button {
+    border: none;
+    background: transparent;
+    font-size: 24px;
+    cursor: pointer;
+    color: white;
+    padding: 6px 10px;
+    flex-shrink: 0;
+}
+
+.dd-sidebar-hidden {
+    display: none !important;
+}
+
+.dd-main-expanded {
+    width: 100%;
+    max-width: 100%;
+    flex: 1 1 100%;
+    min-width: 0;
+}
+
+/* =========================================================
+   3. SIDEBAR AND BRAND
+========================================================= */
+
+.dd-sidebar {
+    width: 250px;
+    flex: 0 0 250px;
+    min-height: 100vh;
+    padding: 0 10px 16px;
+    display: flex;
+    flex-direction: column;
+    background: linear-gradient(160deg, #101b30, #0c1628);
+    color: #eaf0ff;
+}
+
+.dd-brand {
+    min-height: 98px;
+    align-items: center;
+    gap: 15px;
+    padding: 20px 15px;
+    border-bottom: 1px solid #ffffff14;
+    margin-bottom: 12px;
+}
+
+.dd-brand img {
+    width: 90px;
+    height: 90px;
+    object-fit: contain;
+    border-radius: 50%;
+    margin-left: 15px;
+}
+
+.dd-brand strong {
+    margin-top: 10px;
+    display: flex;
+    font-size: 20px;
+    font-weight: bold;
+}
+
+/* =========================================================
+   4. SIDEBAR MENU
+========================================================= */
+
+.dd-menu-title {
+    padding: 10px 15px 14px;
+    color: #7889ac;
+    font-size: 12px;
+    font-weight: bold;
+    letter-spacing: 1.4px;
+}
+
+.dd-menu-link {
+    display: flex;
+    align-items: center;
+    gap: 15px;
+    margin-bottom: 5px;
+    padding: 12px 15px;
+    border-radius: 9px;
+    color: #d6e0f7;
+    text-decoration: none;
+    font-size: 15px;
+    font-weight: bold;
+    transition: 0.2s;
+}
+
+.dd-menu-link img {
+    width: 20px;
+    height: 20px;
+    object-fit: contain;
+    filter: brightness(0) invert(1);
+}
+
+.dd-menu-link:hover,
+.dd-menu-link.active {
+    background: linear-gradient(100deg, #4a55ff, #403cf0);
+    color: #fff;
+}
+
+/* =========================================================
+   5. SIDEBAR PROMO AND BUTTONS
+========================================================= */
+
+.dd-sidebar-promo {
+    margin: auto 8px 8px;
+    padding: 17px 13px 14px;
+    border: 1px solid #30518e;
+    background: #9b9fa5;
+    border-radius: 10px;
+    text-align: center;
+}
+
+.dd-promo-art {
+    margin: 3px 0 12px;
+    font-size: 42px;
+}
+
+.dd-sidebar-promo strong {
+    font-size: 15px;
+    font-weight: bold;
+}
+
+.dd-sidebar-promo p {
+    color: black;
+    font-size: 12px;
+    font-weight: bold;
+    line-height: 1.5;
+}
+
+.dd-sidebar-promo button,
+.dd-logout {
+    padding: 10px 12px;
+    border: 0;
+    border-radius: 8px;
+    background: linear-gradient(100deg, #5361ff, #423cf1);
+    color: white;
+    font-size: 12px;
+    font-weight: bold;
+    cursor: pointer;
+}
+
+.dd-sidebar-promo button {
+    width: 100%;
+}
+
+/* =========================================================
+   6. TOPBAR AND PAGE HEADER
+========================================================= */
+
+.dd-topbar,
+.dd-page-top {
+    height: 80px;
+    display: flex;
+    align-items: center;
+    gap: 20px;
+    padding: 0 18px;
+    background: #273c75;
+    border-radius: 5px;
+    border-bottom: 1px solid #969dab;
+}
+
+.dd-page-top {
+    font-size: 10px;
+}
+
+.dd-menu-button {
+    border: 0;
+    background: transparent;
+    color: white;
+    font-size: 35px;
+    font-weight: bold;
+    cursor: pointer;
+    margin-top: -7px;
+}
+
+
+/* =========================================================
+   6. ADMIN NAVBAR RIGHT SIDE
+========================================================= */
+
+
+
+/* Notification / Cloud Icon */
+.dd-bell {
+    color: #ffffff;
+    font-size: 30px;
+    font-weight: bold;
+    cursor: pointer;
+    flex-shrink: 0;
+}
+
+/* Cart Icon */
+.dd-cart-icon {
+    color: #ffffff;
+    font-size: 40px;
+    cursor: pointer;
+    flex-shrink: 0;
+}
+
+/* Admin Name */
+.dd-topbar-right strong {
+    color: #ffffff;
+    font-size: 20px;
+    font-weight: bold;
+    white-space: nowrap;
+}
+
+/* Dropdown Arrow */
+.dd-topbar-right>span:last-of-type {
+    color: #ffffff;
+    font-size: 25px;
+    cursor: pointer;
+}
+
+/* Logout Button */
+.dd-topbar-right .dd-logout {
+    background: #4054ff;
+    color: #ffffff;
+    border: none;
+    border-radius: 8px;
+    padding: 12px 18px;
+    font-size: 15px;
+    font-weight: bold;
+    white-space: nowrap;
+    cursor: pointer;
+    flex-shrink: 0;
+}
+
+.dd-topbar-right .dd-logout:hover {
+    background: #3044e8;
+}
+
+
+/* =========================================================
+   7. SEARCH INPUT AND SEARCH RESULTS
+========================================================= */
+
+/* Search wrapper */
+.dd-search-wrapper {
+    position: relative;
+    flex: 1 1 350px;
+    width: 100%;
+    max-width: 480px;
+    min-width: 0;
+    z-index: 1000;
+}
+
+/* Search bar */
+.dd-search {
+    height: 50px;
+    width: 100%;
+    max-width: 470px;
+    display: flex;
+    align-items: center;
+    margin: 0;
+    gap: 10px;
+    padding: 0 13px;
+    box-sizing: border-box;
+    border: 1px solid #edf1fa;
+    border-radius: 9px;
+    background: #f3f6fd;
+    color: #4a67a0;
+}
+
+.dd-search-wrapper .dd-search {
+    width: 100%;
+    box-sizing: border-box;
+}
+
+/* Search icon */
+.dd-search>span {
+    flex-shrink: 0;
+    font-size: 35px;
+    font-weight: bold;
+}
+
+/* Search input */
+.dd-search input {
+    flex: 1;
+    min-width: 0;
+    width: 100%;
+    border: 0;
+    outline: 0;
+    background: transparent;
+    color: #1e293b;
+    font: inherit;
+    font-weight: bold;
+}
+
+/* Search dropdown */
+.dd-search-dropdown {
+    position: absolute;
+    top: calc(100% + 8px);
+    left: 0;
+    right: 0;
+    max-height: 420px;
+    overflow-y: auto;
+    background: #ffffff;
+    border: 1px solid #e2e8f0;
+    border-radius: 12px;
+    box-shadow: 0 12px 30px rgba(15, 23, 42, 0.14);
+    color: #1e293b;
+    z-index: 1100;
+}
+
+.dd-search-section {
+    padding: 12px;
+    border-bottom: 1px solid #e2e8f0;
+}
+
+.dd-search-section:last-child {
+    border-bottom: none;
+}
+
+.dd-search-section h4 {
+    margin: 0 0 8px;
+    color: #64748b;
+    font-size: 12px;
+    font-weight: 700;
+    text-transform: uppercase;
+}
+
+.dd-search-item {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    padding: 10px 8px;
+    border-radius: 8px;
+}
+
+.dd-search-item:hover {
+    background: #f1f5f9;
+}
+
+/* Clickable search results */
+.dd-search-result-button {
+    width: 100%;
+    border: none;
+    background: transparent;
+    color: inherit;
+    font-family: inherit;
+    font-size: inherit;
+    text-align: left;
+    cursor: pointer;
+}
+
+.dd-search-result-button:hover {
+    background: #f1f5f9;
+}
+
+.dd-search-result-button:focus-visible {
+    outline: 2px solid #4b55ff;
+    outline-offset: 2px;
+}
+
+.dd-search-item strong,
+.dd-search-item small {
+    display: block;
+}
+
+.dd-search-item strong {
+    font-size: 14px;
+}
+
+.dd-search-item small {
+    margin-top: 4px;
+    color: #64748b;
+    font-size: 12px;
+}
+
+.dd-search-item>span {
+    flex-shrink: 0;
+    font-size: 13px;
+    font-weight: 600;
+}
+
+.dd-search-message {
+    padding: 16px;
+    margin: 0;
+    color: #64748b;
+    font-size: 13px;
+}
+
+
+/* =========================================================
+   8. DASHBOARD CONTENT AND WELCOME SECTION
+========================================================= */
+
+.dd-content {
+    max-width: 1900px;
+    margin: auto;
+    padding: 12px 14px 10px;
+    background: rgb(222, 219, 219);
+}
+
+.dd-welcome {
+    min-height: 81px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    position: relative;
+    overflow: hidden;
+    margin-bottom: 13px;
+    padding: 15px 20px;
+    border-radius: 10px;
+    background: linear-gradient(100deg, #7989aa, #f1f5ff 70%, #e8e9ff);
+}
+
+.dd-welcome h1 {
+    margin: 0 0 5px;
+    font-size: 20px;
+    font-weight: bold;
+}
+
+.dd-welcome p {
+    margin: 0;
+    color: #222d42;
+    font-size: 12px;
+}
+
+.dd-date {
+    z-index: 1;
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    flex-wrap: wrap;
+    padding: 12px;
+    border-radius: 8px;
+    background: #ad4f4f8c;
+    font-size: 15px;
+    font-weight: bold;
+}
+
+.dd-date small {
+    color: black;
+    font-size: 13px;
+    font-weight: bold;
+}
+
+
+/* =========================================================
+   9. DASHBOARD GRID SPACING
+========================================================= */
+
+.dd-stats-grid,
+.dd-analytics-grid,
+.dd-lower-grid {
+    margin-bottom: 13px;
+}
+
+/* =========================================================
+   10. STATISTICS CARDS
+========================================================= */
+
+.dd-stat-card {
+    height: 120px;
+    display: flex;
+    gap: 12px;
+    position: relative;
+    overflow: hidden;
+    padding: 17px;
+    border: 1px solid #dfe7ff;
+    border-radius: 9px;
+    background: linear-gradient(135deg, white, #f7f8ff);
+}
+
+.dd-stat-icon {
+    width: 60px;
+    height: 60px;
+    flex: 0 0 49px;
+    display: grid;
+    place-items: center;
+    border-radius: 13px;
+    background: #4b50ff;
+    color: white;
+    font-size: 30px;
+
+}
+
+.dd-stat-info {
+    margin-left: 10px;
+    min-width: 0;
+    padding-top: 5px;
+}
+
+.dd-stat-info>span {
+    display: block;
+    margin-bottom: 8px;
+    color: #4052f5;
+    font-size: 17px;
+    font-weight: bold;
+}
+
+.dd-stat-info strong {
+    display: block;
+    color: #10234b;
+    font-size: 16px;
+}
+
+.dd-stat-info small {
+    display: block;
+    margin-top: 10px;
+    color: #8290ac;
+    font-size: 12px;
+    font-weight: bold;
+    white-space: nowrap;
+}
+
+.dd-stat-info small b {
+    color: #00a97b;
+}
+
+.dd-stat-card.green {
+    border-color: #c8f0e2;
+    background: #d3d9d6;
+}
+
+.dd-stat-card.green .dd-stat-icon {
+    background: #05b981;
+}
+
+.dd-stat-card.green .dd-stat-info>span {
+    color: #00a875;
+}
+
+.dd-stat-card.orange {
+    border-color: #ffe4c8;
+    background: #fffaf5;
+}
+
+.dd-stat-card.orange .dd-stat-icon {
+    background: #ff9c23;
+}
+
+.dd-stat-card.orange .dd-stat-info>span {
+    color: #e9820a;
+}
+
+.dd-stat-card.teal {
+    border-color: #bdeeed;
+    background: #f2fffe;
+}
+
+.dd-stat-card.teal .dd-stat-icon {
+    background: #10b7aa;
+}
+
+.dd-stat-card.teal .dd-stat-info>span {
+    color: #079f9a;
+}
+
+.dd-stat-change {
+    display: block;
+    margin-top: 8px;
+    color: #64748b;
+    font-size: 12px;
+}
+
+.dd-stat-change b {
+    color: #16a34a;
+    font-weight: 600;
+}
+
+.dd-sparkline {
+    position: absolute;
+    right: 9px;
+    bottom: 9px;
+    color: #5b69ff;
+    font-size: 30px;
+    letter-spacing: -8px;
+    opacity: 0.7;
+}
+
+/* =========================================================
+   11. GENERAL PANELS AND PANEL HEADINGS
+========================================================= */
+
+.dd-panel {
+    min-width: 0;
+    height: 230px;
+    padding: 13px 14px;
+    border: 1px solid #e7edfa;
+    border-radius: 9px;
+    background: white !important;
+    box-shadow: 0 3px 10px #46053c10;
+}
+
+.dd-panel-heading {
+    display: flex;
+    align-items: flex-start;
+    justify-content: space-between;
+    gap: 8px;
+    margin-bottom: 10px;
+}
+
+.dd-panel-heading h3 {
+    margin: 0;
+    color: #142b59;
+    font-size: 17px;
+    font-weight: bold;
+}
+
+.dd-panel-heading p {
+    margin: 2px 0 0;
+    color: #8494b3;
+    font-size: 12px;
+    font-weight: bold;
+}
+
+.dd-panel-heading select {
+    max-width: 150px;
+    padding: px;
+    border: 1px solid #e1e8f7;
+    border-radius: 6px;
+    background: white;
+    color: #354d7d;
+    font-size: 13px;
+    font-weight: bold;
+}
+
+.dd-panel-heading a {
+    color: #1B1464;
+    font-size: 15px;
+    font-weight: bold;
+    text-decoration: none;
+    white-space: nowrap;
+}
+
+
+/* =========================================================
+   12. CHART LEGEND
+========================================================= */
+
+.dd-legend {
+    display: flex;
+    gap: 10px;
+    font-size: 9px;
+    white-space: nowrap;
+}
+
+.dd-legend-item {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    font-size: 15px;
+    font-weight: bold;
+    color: #334155;
+}
+
+.dd-legend-dot {
+    display: inline-block;
+    width: 10px;
+    height: 10px;
+    min-width: 10px;
+    border-radius: 50%;
+}
+
+/* =========================================================
+   13. BAR CHART
+========================================================= */
+
+.dd-bar-chart {
+    height: 160px;
+    display: flex;
+    align-items: flex-end;
+    gap: 14px;
+    padding: 8px 4px 0 24px;
+    background: repeating-linear-gradient(to bottom,
+            transparent 0,
+            transparent 28px,
+            #edf1fa 29px,
+            #edf1fa 30px);
+}
+
+.dd-bar-column {
+    flex: 1;
+    min-width: 0;
+    height: 100%;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: flex-end;
+    gap: 5px;
+}
+
+.dd-bar-column b {
+    color: #4054ff;
+    font-size: 9px;
+}
+
+.dd-bar-track {
+    width: min(100%, 52px);
+    height: calc(100% - 24px);
+    display: flex;
+    align-items: flex-end;
+}
+
+.dd-bar-track span {
+    width: 100%;
+    min-height: 8px;
+    border-radius: 4px 4px 0 0;
+    background: linear-gradient(180deg, #6572ff, #3d80f8);
+}
+
+.dd-bar-column small,
+.dd-chart-months {
+    color: black;
+    font-size: 12px;
+    font-weight: bold;
+    white-space: nowrap;
+
+}
+
+.dd-chart-months span {
+    margin-top: -12px;
+    color: #0c1628;
+    font-size: 10px;
+    font-weight: bold;
+    white-space: nowrap;
+}
+
+/* =========================================================
+   14. LINE CHART Today 
+========================================================= */
+
+.dd-line-chart {
+    height: 165px;
+    position: relative;
+    padding-left: 25px;
+}
+
+.dd-line-chart svg {
+    width: 100%;
+    height: 130px;
+}
+
+.dd-y-labels {
+    position: absolute;
+    top: 5px;
+    bottom: 20px;
+    left: 0;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    color: #8b9ab6;
+    font-size: 12px;
+    font-weight: bold;
+}
+
+.dd-chart-months {
+    display: flex;
+    justify-content: space-between;
+}
+
+/* =========================================================
+   15. TRAFFIC / DONUT CHART
+========================================================= */
+
+.dd-traffic-content {
+    height: 157px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 16px;
+}
+
+.dd-donut {
+    width: 125px;
+    height: 125px;
+    flex: 0 0 125px;
+    display: grid;
+    place-items: center;
+    position: relative;
+    border-radius: 50%;
+    background: conic-gradient(#4854ff 0 63%,
+            #00b991 63% 78%,
+            #ff9e23 78% 100%);
+}
+
+.dd-donut::before {
+    content: "";
+    position: absolute;
+    width: 82px;
+    height: 82px;
+    border-radius: 50%;
+    background: white;
+}
+
+.dd-donut>div {
+    z-index: 1;
+    text-align: center;
+}
+
+.dd-donut strong,
+.dd-donut small {
+    display: block;
+}
+
+.dd-donut strong {
+    font-size: 17px;
+}
+
+.dd-donut small {
+    margin-top: 4px;
+    color: #7b8bab;
+    font-size: 9px;
+}
+
+.dd-traffic-legend {
+    flex: 1;
+    min-width: 80px;
+}
+
+.dd-traffic-legend>div {
+    display: grid;
+    grid-template-columns: 10px 1fr auto;
+    align-items: center;
+    gap: 7px;
+    margin: 14px 0;
+    color: #53688e;
+    font-size: 10px;
+}
+
+.dd-traffic-legend strong {
+    color: #172b53;
+}
+
+.dd-dot {
+    width: 9px;
+    height: 9px;
+    display: inline-block;
+    border-radius: 50%;
+    background: #4054ff;
+}
+
+.dd-dot.green {
+    background: #00b991;
+}
+
+.dd-dot.orange {
+    background: #936b37;
+}
+
+/* =========================================================
+   16. QUICK STAT CARDS
+========================================================= */
+
+.dd-quick-stat-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 6px;
+    margin-bottom: 12px;
+}
+
+.dd-quick-stat {
+    min-width: 0;
+    display: grid;
+    grid-template-columns: 27px 1fr;
+    column-gap: 30%;
+    align-items: center;
+    position: relative;
+    padding: 10px 8px;
+    border: 1px solid #e3e8ff;
+    border-radius: 8px;
+    background: #3423a4;
+    color: white;
+    text-decoration: none;
+}
+
+.dd-quick-icon {
+    grid-row: span 2;
+    width: 65px;
+    height: 65px;
+    display: grid;
+    place-items: center;
+    border-radius: 7px;
+    background: white;
+}
+
+.dd-quick-title {
+    overflow: hidden;
+    color: white;
+    font-size: 20px;
+    font-weight: bold;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+}
+
+.dd-quick-stat strong {
+    margin-top: 15px;
+    font-size: 25px;
+}
+
+.dd-quick-stat small {
+    margin-top: 7px;
+    color: #00af80;
+    font-size: 12px;
+    font-weight: bold;
+
+}
+
+
+.dd-quick-stat.blue {
+    background: #a03972;
+    border-color: #dceaff;
+}
+
+.dd-quick-stat.green {
+    background: #618c20;
+    border-color: #d5f5e7;
+}
+
+.dd-quick-stat.orange {
+    background: #144d86;
+    border-color: #ffe8d2;
+}
+
+.dd-view-all {
+    position: absolute;
+    right: 8px;
+    bottom: 10px;
+    color: white;
+    font-size: 12px;
+    font-weight: bold;
+}
+
+/* =========================================================
+   17. TABLES AND TABLE PANELS
+========================================================= */
+
+.dd-table-panel {
+    height: auto;
+    margin-bottom: 12px;
+    padding: 12px;
+}
+
+.dd-table-scroll {
+    width: 100%;
+    overflow-x: auto;
+}
+
+.dd-table-panel table {
+    width: 100%;
+    border-collapse: collapse;
+    text-align: left;
+    white-space: nowrap;
+    font-size: 12px;
+}
+
+.dd-table-panel th {
+    padding: 8px 6px;
+    background: #f5f8ff;
+    color: #0d2552;
+    font-size: 15px;
+    font-weight: bold;
+}
+
+.dd-table-panel td {
+    padding: 7px 6px;
+    border-bottom: 1px solid #edf1f8;
+    color: #072965;
+    font-size: 15px;
+}
+
+.dd-table-panel td strong {
+    color: #24416f;
+}
+
+.dd-avatar {
+    width: 25px;
+    height: 25px;
+    display: inline-grid;
+    place-items: center;
+    margin-right: 6px;
+    border-radius: 50%;
+    background: #dce9ff;
+    color: red;
+    font-size: 17px;
+    font-weight: bold;
+}
+
+.dd-status {
+    display: inline-block;
+    padding: 3px 7px;
+    border: 1px solid #a7efd5;
+    border-radius: 6px;
+    background: #e0fff2;
+    color: #00a878;
+    font-size: 9px;
+}
+
+.dd-status.pending {
+    border-color: #ffd9a1;
+    background: #fff5e6;
+    color: #ef890b;
+}
+
+.dd-status.cancelled {
+    border-color: #ffc5ce;
+    background: #fff0f2;
+    color: #f04462;
+}
+
+.dd-product-thumb {
+    width: 25px;
+    height: 25px;
+    display: grid;
+    place-items: center;
+    border-radius: 6px;
+    background: #f0f3f9;
+    font-size: 15px;
+}
+
+/* =========================================================
+   18. CATEGORY PANEL
+========================================================= */
+
+.dd-category-panel {
+    height: 260px;
+    padding: 15px 17px;
+}
+
+.dd-category-row {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    margin: 9px 0;
+    font-size: 12px;
+    font-weight: bold;
+}
+
+.dd-category-row>span:first-child {
+    width: 95px;
+    color: #536a92;
+}
+
+.dd-category-track {
+    height: 6px;
+    flex: 1;
+    overflow: hidden;
+    border-radius: 10px;
+    background: #eaf0fc;
+}
+
+.dd-category-track span {
+    height: 100%;
+    display: block;
+    border-radius: 10px;
+    background: #3e82ff;
+}
+
+.dd-category-track span.purple {
+    background: #9254ff;
+}
+
+.dd-category-track span.green {
+    background: #00bd91;
+}
+
+.dd-category-track span.orange {
+    background: #ff9e23;
+}
+
+.dd-category-track span.pink {
+    background: #f34eab;
+}
+
+.dd-category-row strong {
+    width: 25px;
+    text-align: right;
+}
+
+/* =========================================================
+   19. FOOTER
+========================================================= */
+
+.dd-footer {
+    display: flex;
+    justify-content: space-between;
+    gap: 12px;
+    padding: 9px 2px 0;
+    color: #8392ae;
+    font-size: 9px;
+}
+
+.dd-footer div {
+    display: flex;
+    gap: 12px;
+}
+
+.dd-footer a {
+    color: #8392ae;
+    text-decoration: none;
+}
+
+/* =========================================================
+   20. RESPONSIVE: TABLET / SMALL LAPTOP
+========================================================= */
+
+@media (max-width: 1200px) {
+    .dd-sidebar {
+        width: 205px;
+        flex-basis: 205px;
+    }
+
+    .dd-sparkline {
+        display: none;
+    }
+}
+
+/* =========================================================
+   21. RESPONSIVE: TABLET
+========================================================= */
+
+@media (max-width: 900px) {
+    .dd-sidebar {
+        width: 74px;
+        flex-basis: 74px;
+        padding-inline: 7px;
+    }
+
+    .dd-brand {
+        justify-content: center;
+        padding-inline: 0;
+    }
+
+    .dd-brand img {
+        width: 42px;
+        height: 42px;
+    }
+
+    .dd-brand>div,
+    .dd-menu-title,
+    .dd-menu-link span,
+    .dd-sidebar-promo {
+        display: none;
+    }
+
+    .dd-menu-link {
+        justify-content: center;
+        padding: 12px 8px;
+    }
+
+    .dd-menu-link img {
+        width: 22px;
+        height: 22px;
+    }
+
+    .dd-content {
+        padding: 10px;
+    }
+
+    .dd-date {
+        display: none;
+    }
+
+    .dd-analytics-grid .dd-panel {
+        height: auto;
+        min-height: 220px;
+    }
+
+    .dd-quick-stat-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+}
+
+/* =========================================================
+   22. RESPONSIVE: MOBILE
+========================================================= */
+
+@media (max-width: 560px) {
+    .dd-sidebar {
+        width: 58px;
+        flex-basis: 58px;
+    }
+
+    .dd-brand img {
+        width: 36px;
+        height: 36px;
+    }
+
+    .dd-topbar-right>strong,
+    .dd-topbar-right>span:not(.dd-cart-icon),
+    .dd-bell {
+        display: none;
+    }
+
+    .dd-topbar {
+        gap: 8px;
+        padding-inline: 8px;
+    }
+
+    .dd-welcome {
+        padding: 14px;
+    }
+
+    .dd-welcome h1 {
+        font-size: 17px;
+    }
+
+    .dd-welcome p {
+        font-size: 10px;
+    }
+
+    .dd-welcome-art {
+        display: none;
+    }
+
+    .dd-stat-card {
+        height: 100px;
+        position: relative;
+    }
+
+    .dd-traffic-content {
+        gap: 8px;
+    }
+
+    .dd-donut {
+        width: 100px;
+        height: 100px;
+        flex-basis: 100px;
+    }
+
+    .dd-donut::before {
+        width: 64px;
+        height: 64px;
+    }
+
+    .dd-footer {
+        flex-direction: column;
+    }
+
+    .dd-stat-change {
+        display: block;
+        margin-top: 8px;
+        color: #64748b;
+        font-size: 11px;
+    }
+
+    .dd-stat-change b {
+        color: #16a34a;
+        font-weight: 600;
+    }
+
+    .dd-sparkline {
+        color: #818cf8;
+        flex-shrink: 0;
+    }
+
+    .dd-legend {
+        display: flex;
+        align-items: center;
+        gap: 20px;
+    }
+
+    .dd-legend-item {
+        display: inline-flex;
+        align-items: center;
+        gap: 8px;
+        font-size: 12px;
+        color: #334155;
+    }
+
+    .dd-legend-dot {
+        display: inline-block;
+        width: 10px;
+        height: 10px;
+        min-width: 10px;
+        border-radius: 50%;
+    }
+}

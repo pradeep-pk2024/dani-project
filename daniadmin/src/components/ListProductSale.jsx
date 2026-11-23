@@ -22,7 +22,7 @@ export default function ListProductSale({refresh,setRefresh}){
 
     const showList=()=>{
         return productData.map((item,i)=>{
-            return <Grid container style={{marginTop:5}}>
+            return <Grid container key={item?.productid || i} style={{marginTop:5}}>
                 <Grid size={1}>{i+1}</Grid>
                 <Grid size={3}>{item?.title}</Grid>
                 <Grid size={2}>{Number(item?.price || 0).toFixed(2)}</Grid>
