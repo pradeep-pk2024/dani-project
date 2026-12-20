@@ -2,6 +2,11 @@ import { serverURL } from "../services/FetchNodeServices"
 import "slick-carousel/slick/slick.css";
 import "slick-carousel/slick/slick-theme.css";
 import Slider from "react-slick";
+import KeyboardArrowLeftRoundedIcon from '@mui/icons-material/KeyboardArrowLeftRounded';
+import KeyboardArrowRightRoundedIcon from '@mui/icons-material/KeyboardArrowRightRounded';
+import { useRef, createRef } from "react";
+
+
 
 export default function Women({ images }) {
 
@@ -15,7 +20,7 @@ export default function Women({ images }) {
         autoplaySpeed: 3000,
         dots: false,
     }
-
+    const sliderRef = createRef()
 
     function showSlide() {
         return images.map((item) => {
@@ -27,17 +32,29 @@ export default function Women({ images }) {
         })
     }
 
+    const handlLeft = () => {
+        sliderRef.current.slickNext()
+    }
 
-    return (<div style={{ display: 'flex', justifyContent: 'center', alignItems: 'center', width: '100%',flexDirection:'column',marginTop:'5%' }}>
+    const handlRight = () => {
+        sliderRef.current.slickPrev()
+    }
+
+
+
+
+    return (<div style={{ display: 'flex', justifyContent: 'center', alignItems: 'center', width: '100%', flexDirection: 'column', marginTop: '5%' }}>
         <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'center', padding: '15px' }}>
             <h3 style={{ fontWeight: 400, fontSize: '20px' }}>
                 WOMEN
             </h3>
         </div>
-        <div style={{ width: '98%', marginLeft: '5%' }}>
-            <Slider {...setting}>
+        <div style={{ width: '98%', marginLeft: '5%', position: 'relative' }}>
+            <KeyboardArrowLeftRoundedIcon style={{ position: 'absolute', left: '10px', top: '60%', zIndex: '2', cursor: 'pointer' }} onClick={handlLeft} />
+            <Slider ref={sliderRef} {...setting}>
                 {showSlide()}
             </Slider>
+            <KeyboardArrowRightRoundedIcon style={{ position: 'absolute', right: '38px', top: '62%', zIndex: '2', cursor: 'pointer' }} onClick={handlRight} />
         </div>
     </div>
     )
