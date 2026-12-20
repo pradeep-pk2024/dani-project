@@ -24,8 +24,6 @@ export default function DaniField({ images }) {
     const sliderRef = createRef()
 
 
-
-
     function showSlide() {
         return images.map((item) => {
             return (
