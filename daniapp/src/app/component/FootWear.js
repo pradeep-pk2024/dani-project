@@ -47,7 +47,7 @@ export default function FootWear({ images }) {
 
 
     return (<div style={{ display: 'flex', justifyContent: 'center', alignItems: 'center', width: '100%' }}>
-        <div style={{ width: '99%', marginLeft: '1%', position: 'relative' }}>
+        <div style={{ width: '99%', marginLeft: '4%', position: 'relative' }}>
             <KeyboardArrowLeftRoundedIcon style={{ position: 'absolute', left: '10px', top: '60%', zIndex: '2', cursor: 'pointer' }} onClick={handlLeft} />
             <Slider ref={sliderRef} {...setting}>
                 {showSlide()}

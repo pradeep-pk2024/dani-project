@@ -2,8 +2,12 @@ import { serverURL } from "../services/FetchNodeServices"
 import "slick-carousel/slick/slick.css";
 import "slick-carousel/slick/slick-theme.css";
 import Slider from "react-slick";
+import KeyboardArrowLeftRoundedIcon from '@mui/icons-material/KeyboardArrowLeftRounded';
+import KeyboardArrowRightRoundedIcon from '@mui/icons-material/KeyboardArrowRightRounded';
+import { useRef, createRef } from "react";
 
-export default function NewProduct({images}) {
+
+export default function NewProduct({ images }) {
 
     const setting = {
         dots: true,
@@ -13,10 +17,13 @@ export default function NewProduct({images}) {
         slidesToScroll: 1,
         autoplay: true,
         autoplaySpeed: 3000,
-         dots: false,
+        dots: false,
+        errows: false,
     }
+    const sliderRef = createRef()
 
-    
+
+
     function showSlide() {
         return images.map((item) => {
             return (
@@ -36,11 +43,21 @@ export default function NewProduct({images}) {
         })
     }
 
+    const handlLeft = () => {
+        sliderRef.current.slickNext()
+    }
+
+    const handlRight = () => {
+        sliderRef.current.slickPrev()
+    }
+
     return (<div style={{ display: 'flex', justifyContent: 'center', alignItems: 'center', width: '100%' }}>
-        <div style={{ width: '98%', marginLeft: '5%' }}>
-            <Slider {...setting}>
+        <div style={{ width: '98%', marginLeft: '4%',position:'relative' }}>
+            <KeyboardArrowLeftRoundedIcon style={{ position: 'absolute', left: '10px', top: '60%', zIndex: '2', cursor: 'pointer' }} onClick={handlLeft} />
+            <Slider ref={sliderRef} {...setting}>
                 {showSlide()}
             </Slider>
+            <KeyboardArrowRightRoundedIcon style={{ position: 'absolute', right: '38px', top: '62%', zIndex: '2', cursor: 'pointer' }} onClick={handlRight} />
         </div>
     </div>
     )
