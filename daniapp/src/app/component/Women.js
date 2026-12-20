@@ -19,6 +19,7 @@ export default function Women({ images }) {
         autoplay: true,
         autoplaySpeed: 3000,
         dots: false,
+        errows: false,
     }
     const sliderRef = createRef()
 
